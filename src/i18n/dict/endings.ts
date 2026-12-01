@@ -1,0 +1,103 @@
+// Endings and album text [中文, English]
+const E: [string, string, string, string, string, string, string][] = [
+  // id, name zh, name en, career zh, career en, hint zh, hint en
+  ['X01', '獨行的純金屬', 'The Solitary Pure Metal', '不與任何元素結合，保持最純粹的自己。', 'Bonded with no element, staying purely yourself.', '沒有命定搭檔', 'No destined partner'],
+  ['X02', '三相點精靈', 'Spirit of the Triple Point', '在冰、水、蒸氣之間自在穿梭的旅人。', 'A traveller moving freely between ice, water and vapour.', '四年冰雪祭都成功，創意 ≥ 150', 'Win all four Ice Festivals, Creativity ≥ 150'],
+  ['X03', '延畢的精靈', 'One More Year', '再讀一年，明年再見。', 'Another year of study — see you next spring.', '學分不足 128', 'Fewer than 128 credits'],
+  ['X04', '真・相圖大師', 'True Master of Phase Diagrams', '鍛冶工科大學破格聘任為最年輕的教授。', 'Appointed the youngest professor in the Academy’s history.', '二周目以上，結局 ≥ 30 個且相簿 ≥ 20 格', 'New Game+, 30+ endings and 20+ album entries'],
+  ['F01', '純鐵的守誓者', 'Keeper of Pure Iron', '軟磁鐵芯研究員，讓每一台馬達安靜地轉動。', 'A soft-magnetic core researcher keeping every motor humming quietly.', 'C₀ < 0.008', 'C₀ < 0.008'],
+  ['F02', '鋼筋之心', 'Heart of Rebar', '結構工程師，親手綁紮城市的骨架。', 'A structural engineer tying together the skeleton of a city.', '低碳亞共析，體力最高', 'Low-carbon hypoeutectoid, Stamina highest'],
+  ['F03', '鋼骨橋梁師', 'Steel Bridge Architect', '橋梁設計師，讓兩岸相連。', 'A bridge designer who joins two shores.', '低碳亞共析，智慧最高', 'Low-carbon hypoeutectoid, Intellect highest'],
+  ['F04', '柔韌騎士', 'The Resilient Knight', '守護王國的騎士，能屈能伸。', 'A knight of the realm who bends but never breaks.', '中碳亞共析，體力或意志最高', 'Medium-carbon hypoeutectoid, Stamina or Will highest'],
+  ['F05', '齒輪工匠', 'Gearwright', '機械設計師，讓千萬個齒輪咬合。', 'A mechanical designer meshing a thousand gears.', '中碳亞共析，創意或智慧最高', 'Medium-carbon hypoeutectoid, Creativity or Intellect highest'],
+  ['F06', '鋼軌守望者', 'Warden of the Rails', '鐵道工程師，守護每一班列車。', 'A railway engineer watching over every train.', '高碳亞共析 0.60–0.73', 'High-carbon hypoeutectoid 0.60–0.73'],
+  ['F07', '波來鐵劍士', 'The Pearlite Swordsman', '劍士，層層交疊的意志永不折斷。', 'A swordsman whose layered will never snaps.', '共析成分 0.73–0.79', 'Eutectoid 0.73–0.79'],
+  ['F08', '細波來鐵的琴弦匠', 'Piano-Wire Artisan', '樂器弦匠，鋼琴裡的每一根弦都出自你手。', 'A string maker — every piano wire comes from your hands.', '共析成分、空冷、魅力 ≥ 120', 'Eutectoid, air-cooled, Charm ≥ 120'],
+  ['F09', '剛硬狂戰士', 'The Unyielding Berserker', '工具鋼匠，最硬的鑽頭由你鍛造。', 'A tool-steel smith forging the hardest drills.', '過共析，體力最高', 'Hypereutectoid, Stamina highest'],
+  ['F10', '刃物大師', 'Master of Blades', '刀匠，一把刀就是一生的作品。', 'A bladesmith — one blade is a lifetime’s work.', '過共析，其他屬性最高', 'Hypereutectoid, another stat highest'],
+  ['F11', '白口鑄鐵守衛', 'White Iron Guardian', '耐磨材工程師，磨不壞的守衛。', 'A wear-resistant materials engineer — a guardian that never wears down.', 'C₀ > 2.14，未石墨化', 'C₀ > 2.14, not graphitised'],
+  ['F12', '灰口鑄鐵的鐘樓匠', 'Bellfounder of Grey Iron', '鑄造廠長，城裡的鐘聲都來自你的鑄件。', 'A foundry master — every bell in town rings from your castings.', '鑄鐵，石墨化', 'Cast iron, graphitised'],
+  ['F13', '麻田散鐵的閃光', 'Flash of Martensite', '刀鋒般銳利的天才——第 10 章才會揭曉你的真面目。', 'A razor-sharp genius — your true nature is revealed in Chapter 10.', '鐵路線，從 γ 區水淬', 'Iron route, water-quenched from γ'],
+  ['F14', '變韌鐵之謎', 'Riddle of Bainite', '兼具強韌的神秘劍客，身世寫在第 10 章。', 'A mysterious swordsman both strong and tough; the story is told in Chapter 10.', '鐵路線，急冷到中溫再持溫', 'Iron route, quenched to mid temperature then held'],
+  ['N01', '九成銅的導電信使', 'Messenger of Current', '電纜工程師，把電送到每一戶。', 'A cable engineer bringing power to every home.', 'Ni 5–18，均質', 'Ni 5–18, homogeneous'],
+  ['N02', '白銅幣的鑄幣官', 'Mint of Cupronickel', '鑄幣局技師，每一枚硬幣都閃著白銅光。', 'A mint technician; every coin gleams with cupronickel.', 'Ni 18–27，均質', 'Ni 18–27, homogeneous'],
+  ['N03', '海洋管線守護者', 'Guardian of Sea Pipes', '船舶工程師，海水也蝕不穿的管線。', 'A marine engineer whose pipes resist even seawater.', 'Ni 27–40，均質', 'Ni 27–40, homogeneous'],
+  ['N04', '固溶強化的王者', 'Sovereign of Solid Solution', '合金研究所所長，最強的固溶體就是你。', 'Director of an alloy institute — the strongest solid solution is you.', 'Ni 50–65，均質', 'Ni 50–65, homogeneous'],
+  ['N05', '化工廠的抗蝕衛士', 'Corrosion Warden', '化工設備工程師，強酸也奈何不了。', 'A chemical-plant engineer whom even strong acid cannot touch.', 'Ni 65–85，均質', 'Ni 65–85, homogeneous'],
+  ['N06', '鎳之守望者', 'Watcher of Nickel', '電鍍師，為世界鍍上一層光。', 'An electroplater coating the world in light.', 'Ni > 85，均質', 'Ni > 85, homogeneous'],
+  ['N07', '蕊心的年輪', 'Rings of the Core', '古董修復師，懂得每一道成長的痕跡。', 'An antique restorer who reads every ring of growth.', '均質度 < 0.6', 'Homogeneity < 0.6'],
+  ['N08', '重生的均質之心', 'Reborn Homogeneous Heart', '材料醫師，專治各種偏析。', 'A materials doctor curing every kind of segregation.', '曾經 < 0.6，畢業時 ≥ 0.95', 'Once < 0.6, ≥ 0.95 at graduation'],
+  ['S01', '鉛之盾', 'Shield of Lead', '輻射防護員，擋下看不見的光。', 'A radiation-protection officer blocking unseen light.', 'Sn < 2', 'Sn < 2'],
+  ['S02', '析出之星', 'Star of Precipitation', '電池極板工程師，點點析出閃著星光。', 'A battery-grid engineer; precipitates sparkle like stars.', 'Sn 2–18.3', 'Sn 2–18.3'],
+  ['S03', '亞共晶的管路焊師', 'Hypoeutectic Pipe Welder', '管路焊師，在糊狀區裡慢慢抹平每一道縫。', 'A plumber smoothing every seam through the pasty range.', 'Sn 18.3–58', 'Sn 18.3–58'],
+  ['S04', '共晶歌姬／共晶歌王', 'The Eutectic Diva', '歌手，在 183 °C 一次唱出全部的熱情。', 'A singer pouring out all passion at exactly 183 °C.', 'Sn 58–66，魅力最高', 'Sn 58–66, Charm highest'],
+  ['S05', '電路板焊匠', 'Circuit-Board Solderer', '電子組裝工程師，手機裡的每個焊點都是你的作品。', 'An electronics assembler; every joint in your phone is your work.', 'Sn 58–66，其他屬性最高', 'Sn 58–66, another stat highest'],
+  ['S06', '過共晶的詩人', 'Hypereutectic Poet', '詩人，初晶 β 是詩裡最亮的字。', 'A poet; primary β is the brightest word in the verse.', 'Sn 66–97.8', 'Sn 66–97.8'],
+  ['S07', '錫器工藝師', 'Pewtersmith', '錫器工藝師，打出會唱歌的錫罐。', 'A tinsmith crafting canisters that sing.', 'Sn > 97.8', 'Sn > 97.8'],
+  ['S08', '灰錫的冬歌', 'Winter Song of Grey Tin', '在寒冬裡碎成灰的歌手，提醒世人錫疫的存在。', 'A singer crumbling to grey in winter, reminding the world of tin pest.', 'Sn > 97.8，且兩次沒照顧怕冷的錫安', 'Sn > 97.8, and twice ignored Zion in the cold'],
+  ['Z01', '紅銅的金箔工匠', 'Gilder of Red Brass', '金箔與紀念章工匠，低鋅紅黃銅在你手中閃著玫瑰金。', 'A gilder of leaf and medals; low-zinc red brass glows rose-gold in your hands.', 'Cu-Zn，鋅 < 20 wt%，單相 α', 'Cu–Zn, Zn < 20 wt%, single-phase α'],
+  ['Z02', '管樂匠', 'Brass Instrument Maker', '管樂器工匠，延展性極佳的 α 黃銅彎成每一支小號。', 'A brass-instrument maker bending ductile α brass into every trumpet.', 'Cu-Zn，鋅 20–32 wt%，單相 α', 'Cu–Zn, Zn 20–32 wt%, single-phase α'],
+  ['Z03', '船木匠的雙相黃銅', 'Shipwright’s Duplex Brass', '造船師，α + β 雙相黃銅讓船釘既強韌又耐海水。', 'A shipwright whose α + β duplex brass makes fittings strong and seaworthy.', 'Cu-Zn，α + β 雙相區', 'Cu–Zn, the α + β two-phase field'],
+  ['Z04', 'β 的舞者', 'Dancer of β', '熱鍛藝術家，體心立方的 β 黃銅在高溫下翩翩起舞。', 'A hot-forging artist; BCC β brass dances when hot.', 'Cu-Zn，鋅 46–50 wt%，單相 β', 'Cu–Zn, Zn 46–50 wt%, single-phase β'],
+  ['Z05', 'γ 的玉璃心', 'Glass Heart of γ', '寶石切割師，脆硬的 γ 相像玻璃一樣閃耀，也像玻璃一樣易碎。', 'A gem cutter; hard, brittle γ shines like glass and breaks like it.', 'Cu-Zn，鋅 59–67 wt%，單相 γ', 'Cu–Zn, Zn 59–67 wt%, single-phase γ'],
+  ['Z06', 'β+γ 的邊境旅人', 'Wanderer of the β + γ Border', '在兩個相之間旅行的探險家，永遠站在相界上。', 'An explorer who travels between two phases, always on the boundary.', 'Cu-Zn，β + γ 雙相區', 'Cu–Zn, the β + γ two-phase field'],
+  ['Z07', '包晶的擁抱', 'Peritectic Embrace', '鑄造研究員，親眼見過 α 與液相相擁成為 β 的那一瞬間。', 'A casting researcher who has seen α and liquid embrace and become β.', 'Cu-Zn，鋅 32.5–37.5 wt%，從 903 °C 以上冷卻', 'Cu–Zn, Zn 32.5–37.5 wt%, cooled from above 903 °C'],
+  ['Z08', '鍍鋅守護者', 'Galvanizing Guardian', '熱浸鍍鋅工程師，富鋅的 ε 相守護著每一根鋼骨不生鏽。', 'A hot-dip galvanizer; zinc-rich ε guards every steel beam from rust.', 'Cu-Zn，鋅 > 67 wt%（γ + ε）', 'Cu–Zn, Zn > 67 wt% (γ + ε)'],
+  ['A01', '銀絲銅線的工匠', 'Silver-Copper Wire Smith', '導線工匠，少量銀固溶在銅裡，讓導線又強又導電。', 'A wire smith; a little silver dissolved in copper makes wire strong and conductive.', 'Cu-Ag，銀 ≤ 8 wt%，單相 α', 'Cu–Ag, Ag ≤ 8 wt%, single-phase α'],
+  ['A02', '銀焊條匠', 'Silver Brazer', '硬焊技師，用銅銀焊條接合每一條冷媒管。', 'A brazing technician joining every refrigerant pipe with Cu–Ag rod.', 'Cu-Ag，亞共晶或過共晶', 'Cu–Ag, hypo- or hypereutectic'],
+  ['A03', '銅銀共晶的煉金師', 'Cu–Ag Eutectic Alchemist', '貴金屬煉金師，在 779 °C 讓液體一瞬間化為兩種固體。', 'A precious-metal alchemist who turns liquid into two solids at exactly 779 °C.', 'Cu-Ag，銀 70–74 wt%（共晶）', 'Cu–Ag, Ag 70–74 wt% (eutectic)'],
+  ['A04', '純銀首飾匠', 'Sterling Jeweller', '銀飾設計師，含少量銅的 β 銀比純銀更耐磨。', 'A silversmith; β silver with a little copper outlasts pure silver.', 'Cu-Ag，銀 ≥ 91.2 wt%，單相 β', 'Cu–Ag, Ag ≥ 91.2 wt%, single-phase β'],
+  ['M01', '輕盈的飛行士', 'Featherlight Aviator', '航太工程師，輕盈的鎂合金讓飛機飛得更遠。', 'An aerospace engineer; light magnesium alloys let aircraft fly farther.', 'Pb-Mg，鎂 ≥ 59 wt%，富鎂 α', 'Pb–Mg, Mg ≥ 59 wt%, Mg-rich α'],
+  ['M02', '契約者 Mg₂Pb', 'The Covenant Mg₂Pb', '介金屬化合物研究者，兩種元素以固定比例 2:1 立下契約。', 'An intermetallics researcher; two elements bound by a fixed 2:1 covenant.', 'Pb-Mg，鎂 = 19 wt%（Mg₂Pb）', 'Pb–Mg, Mg = 19 wt% (Mg₂Pb)'],
+  ['M03', '鉛鎂的雙生', 'Twins of Lead and Magnesium', '雙相材料設計師，在化合物的兩側各找到一個共晶。', 'A two-phase designer who found a eutectic on each side of the compound.', 'Pb-Mg，Mg₂Pb 兩側的雙相區', 'Pb–Mg, either two-phase side of Mg₂Pb'],
+  ['M04', '共軛之心', 'Congruent Heart', '熔煉大師，親手讓 Mg₂Pb 在 550 °C 一致熔化又一致凝固。', 'A melting master who made Mg₂Pb melt and freeze congruently at 550 °C.', 'Pb-Mg，鎂 = 19 wt%，曾加熱超過 550 °C', 'Pb–Mg, Mg = 19 wt%, once heated above 550 °C'],
+];
+
+const A: [string, string, string, string, string][] = [
+  ['fe-ferrite', '肥粒鐵（純鐵）', 'Ferrite (pure iron)', '幾乎不含碳的 BCC 晶粒，軟而有延性。', 'Nearly carbon-free BCC grains, soft and ductile.'],
+  ['fe-hypo-low', '低碳亞共析鋼', 'Low-carbon hypoeutectoid steel', '大片白色初析肥粒鐵，少量暗色波來鐵。', 'Mostly white proeutectoid ferrite with a little dark pearlite.'],
+  ['fe-hypo-mid', '中碳亞共析鋼', 'Medium-carbon hypoeutectoid steel', '初析肥粒鐵與波來鐵約各佔一半。', 'Proeutectoid ferrite and pearlite in roughly equal parts.'],
+  ['fe-eutectoid', '共析鋼：粗波來鐵', 'Eutectoid steel: coarse pearlite', '爐冷，α 與 Fe₃C 層狀交錯，層間距較寬。', 'Furnace-cooled; α and Fe₃C alternate with wide spacing.'],
+  ['fe-eutectoid-fine', '共析鋼：細波來鐵', 'Eutectoid steel: fine pearlite', '空冷，層間距更細，強度更高。', 'Air-cooled; finer spacing and higher strength.'],
+  ['fe-hyper', '過共析鋼', 'Hypereutectoid steel', '原 γ 晶界上的白色網狀初析雪明碳鐵。', 'A white network of proeutectoid cementite on prior γ boundaries.'],
+  ['fe-austenite', '沃斯田鐵（高溫取樣）', 'Austenite (hot sample)', 'FCC 的 γ 鐵，取樣急冷才看得到它的晶粒形狀。', 'FCC γ iron; its grains are only seen in a quenched sample.'],
+  ['fe-white', '白口鑄鐵', 'White cast iron', '碳以 Fe₃C 存在，斷面發白，極硬極脆。', 'Carbon as Fe₃C; a white fracture, very hard and brittle.'],
+  ['fe-grey', '灰口鑄鐵', 'Grey cast iron', 'Fe₃C 分解出片狀石墨，斷面灰色。', 'Fe₃C decomposed to graphite flakes; a grey fracture.'],
+  ['fe-martensite', '麻田散鐵（第 10 章預告）', 'Martensite (Chapter 10 preview)', '交叉的針狀組織，不在平衡相圖上。', 'Criss-crossing needles, not on the equilibrium diagram.'],
+  ['fe-bainite', '變韌鐵（第 10 章預告）', 'Bainite (Chapter 10 preview)', '細針狀的中溫組織，不在平衡相圖上。', 'Fine needles formed at mid temperature, not on the equilibrium diagram.'],
+  ['cu-pure', '純銅晶粒', 'Pure copper grains', 'FCC 等軸晶粒與退火雙晶。', 'Equiaxed FCC grains with annealing twins.'],
+  ['cuni-homog', '均質 Cu-Ni 固溶體', 'Homogeneous Cu–Ni solid solution', '平衡冷卻，每個晶粒成分一致。', 'Equilibrium cooling; every grain has the same composition.'],
+  ['cuni-cored-light', '輕微蕊心結構', 'Slight coring', '晶粒內可見淡淡的同心環紋。', 'Faint concentric rings inside the grains.'],
+  ['cuni-cored', '明顯蕊心結構', 'Strong coring', '中心富 Ni、外圍富 Cu 的年輪。', 'Tree rings: Ni-rich centres and Cu-rich rims.'],
+  ['cuni-annealed', '均質化退火後', 'After homogenising anneal', '偏析經持溫擴散而消失。', 'Segregation removed by diffusion during a hold.'],
+  ['pb-pure', '純鉛晶粒', 'Pure lead grains', '柔軟的 FCC 晶粒。', 'Soft FCC grains.'],
+  ['pb-alpha', '單相 α（富 Pb）', 'Single-phase α (Pb-rich)', 'C₀ 低於室溫固溶限，只有 α。', 'C₀ below the room-temperature solubility limit: α only.'],
+  ['pb-precip', 'α + 析出 β', 'α + precipitated β', '冷卻越過固溶線，β 從 α 中析出。', 'Cooling across the solvus precipitates β from α.'],
+  ['pb-hypo', '亞共晶 Pb-Sn', 'Hypoeutectic Pb–Sn', '暗色初晶 α 被層狀共晶包圍。', 'Dark primary α surrounded by lamellar eutectic.'],
+  ['pb-eutectic', '共晶 Pb-Sn', 'Eutectic Pb–Sn', '全部是層狀 α/β 共晶組織。', 'Entirely lamellar α/β eutectic.'],
+  ['pb-hyper', '過共晶 Pb-Sn', 'Hypereutectic Pb–Sn', '亮色初晶 β 被層狀共晶包圍。', 'Bright primary β surrounded by lamellar eutectic.'],
+  ['cuzn-alpha', 'α 黃銅', 'α brass', '面心立方的 α 晶粒，退火雙晶清晰可見。', 'FCC α grains with clear annealing twins.'],
+  ['cuzn-duplex', 'α + β 雙相黃銅', 'α + β duplex brass', '亮色 α 與暗色 β 交錯。', 'Bright α interleaved with dark β.'],
+  ['cuzn-beta', 'β 黃銅', 'β brass', '體心立方的 β 晶粒。', 'BCC β grains.'],
+  ['cuzn-gamma', 'γ 相', 'γ phase', '脆硬的介金屬 γ。', 'Hard, brittle intermetallic γ.'],
+  ['cuag-alpha', '富銅 α', 'Cu-rich α', '銀固溶在銅裡。', 'Silver dissolved in copper.'],
+  ['cuag-hypo', '亞共晶 Cu-Ag', 'Hypoeutectic Cu–Ag', '初晶 α 被共晶包圍。', 'Primary α surrounded by eutectic.'],
+  ['cuag-eutectic', '共晶 Cu-Ag', 'Eutectic Cu–Ag', '全部是層狀共晶。', 'Entirely lamellar eutectic.'],
+  ['cuag-sterling', '富銀 β', 'Ag-rich β', '少量銅固溶在銀裡。', 'A little copper dissolved in silver.'],
+  ['mgpb-compound', '介金屬 Mg₂Pb', 'Intermetallic Mg₂Pb', '成分固定的化合物晶粒。', 'Grains of a fixed-composition compound.'],
+  ['mgpb-eutectic', 'Pb-Mg 共晶', 'Pb–Mg eutectic', '化合物旁的共晶組織。', 'Eutectic beside the compound.'],
+  ['mgpb-alpha', '富鎂 α', 'Mg-rich α', '六方最密的鎂晶粒。', 'HCP magnesium grains.'],
+  ['liquid-quench', '液相急冷', 'Quenched liquid', '含液相時取樣，急冷得到細小樹枝晶。', 'Sampled while partly liquid; quenching gives fine dendrites.'],
+];
+
+const D: Record<string, [string, string]> = {};
+for (const [id, nz, ne, cz, ce, hz, he] of E) {
+  D[`end.${id}.name`] = [nz, ne];
+  D[`end.${id}.career`] = [cz, ce];
+  D[`end.${id}.hint`] = [hz, he];
+}
+for (const [id, nz, ne, xz, xe] of A) {
+  D[`album.${id}.name`] = [nz, ne];
+  D[`album.${id}.note`] = [xz, xe];
+}
+export default D;

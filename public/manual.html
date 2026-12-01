@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!--
+  千變萬相：精靈鍛造學園 Thousand Phases: Spirit Forge Academy - online manual
+  AEML, NTUST - NTUST CEE AEML 國立臺灣科技大學營建工程系先進工程材料研究實驗室
+  Code MIT, art CC BY-NC 4.0, music generated with Suno
+-->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="AEML, NTUST">
+<title>千變萬相：精靈鍛造學園 遊戲說明書 | Thousand Phases Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#5a1424;--wine2:#7d1e33;--gold:#c9a24b;--gold2:#f0d78c;--ink:#2a1a12;--parch:#f7efdc;--parch2:#efe2c2}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans TC',sans-serif;color:var(--ink);background:#1b0d12 radial-gradient(ellipse at top,#3a1220,#12070b 70%) fixed;line-height:1.75}
+header{text-align:center;padding:48px 16px 28px;color:var(--gold2)}
+header h1{font-family:'Cinzel','Noto Serif TC',serif;font-size:clamp(30px,6vw,56px);margin:0;letter-spacing:.06em;text-shadow:0 2px 0 #000,0 0 24px rgba(240,215,140,.35)}
+header .sub{font-family:'Noto Serif TC',serif;font-size:clamp(16px,3vw,24px);opacity:.9}
+.lang{position:fixed;top:12px;right:12px;display:flex;gap:6px;z-index:5}
+.lang button{font:600 14px 'Noto Sans TC';color:var(--gold2);background:var(--wine);border:1px solid var(--gold);border-radius:6px;padding:6px 12px;cursor:pointer}
+.lang button.on{background:var(--gold);color:var(--wine)}
+main{max-width:960px;margin:0 auto 60px;padding:0 16px}
+nav.toc{background:rgba(90,20,36,.85);border:2px solid var(--gold);border-radius:10px;padding:14px 22px;margin-bottom:22px;color:var(--parch)}
+nav.toc a{color:var(--gold2);text-decoration:none;margin-right:16px;white-space:nowrap;display:inline-block}
+section{background:linear-gradient(var(--parch),var(--parch2));border:3px double var(--gold);outline:2px solid var(--wine);border-radius:8px;padding:22px 28px;margin:0 0 22px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+h2{font-family:'Noto Serif TC',serif;color:var(--wine);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:0}
+h3{color:var(--wine2);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+th,td{border:1px solid #c8b48a;padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--wine);color:var(--gold2)}
+code,.f{font-family:'Cinzel',serif;background:#fff6;padding:0 4px;border-radius:4px}
+kbd{border:1px solid #8a7550;border-bottom-width:3px;border-radius:4px;padding:0 6px;background:#fff;font-size:13px}
+.tip{border-left:4px solid var(--gold);background:#fff7;padding:8px 14px;margin:10px 0}
+footer{text-align:center;color:var(--gold2);font-size:14px;padding:0 16px 40px;opacity:.9}
+.play{display:inline-block;margin-top:14px;padding:10px 26px;border:2px solid var(--gold);border-radius:30px;background:var(--wine);color:var(--gold2);text-decoration:none;font:700 18px 'Noto Serif TC',serif}
+/* language modes */
+body.zh .en{display:none} body.en .zh{display:none}
+body.both .en{display:block;font-size:.92em;opacity:.8;font-style:italic}
+body.both span.en,body.both td .en{display:block}
+</style>
+</head>
+<body class="zh">
+<div class="lang"><button data-l="zh">中文</button><button data-l="both">中/EN</button><button data-l="en">English</button></div>
+<header>
+  <h1><span class="zh">千變萬相</span><span class="en">Thousand Phases</span></h1>
+  <div class="sub"><span class="zh">精靈鍛造學園　線上遊戲說明書</span><span class="en">Spirit Forge Academy — Online Manual</span></div>
+  <a class="play" href="./"><span class="zh">▶ 開始遊戲</span><span class="en">▶ Play</span></a>
+</header>
+<main>
+<nav class="toc">
+  <a href="#story"><span class="zh">故事</span><span class="en">Story</span></a>
+  <a href="#start"><span class="zh">開始遊戲</span><span class="en">Getting started</span></a>
+  <a href="#screen"><span class="zh">主畫面</span><span class="en">Main screen</span></a>
+  <a href="#schedule"><span class="zh">行程</span><span class="en">Schedule</span></a>
+  <a href="#chart"><span class="zh">相圖命盤</span><span class="en">Fate chart</span></a>
+  <a href="#rules"><span class="zh">三大規則</span><span class="en">Three rules</span></a>
+  <a href="#systems"><span class="zh">六種相圖</span><span class="en">Systems</span></a>
+  <a href="#bond"><span class="zh">羈絆</span><span class="en">Bonds</span></a>
+  <a href="#events"><span class="zh">事件</span><span class="en">Events</span></a>
+  <a href="#endings"><span class="zh">結局</span><span class="en">Endings</span></a>
+  <a href="#options"><span class="zh">設定</span><span class="en">Options</span></a>
+  <a href="#keys"><span class="zh">操作</span><span class="en">Controls</span></a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<section id="story">
+<h2><span class="zh">故事</span><span class="en">Story</span></h2>
+<p class="zh">在精靈鍛造學園裡，每位新生都是一個尚未定型的合金精靈。你將陪伴她／他從 18 歲入學開始，度過四年 48 個月。熔爐的火焰、淬火的冷水、元素結晶與同伴的羈絆，會一點一點改變精靈的成分與組織──也改變她／他的命運。畢業那天，室溫下的微結構將揭曉 50 種結局之一。</p>
+<p class="en">At Spirit Forge Academy every freshman is an alloy spirit whose structure is not yet set. You accompany them from enrolment at 18 through four years, 48 months in all. Furnace fire, quench water, element crystals and the bonds of friends gradually change the spirit's composition and microstructure, and with them, their destiny. On graduation day the room-temperature microstructure reveals one of 50 endings.</p>
+</section>
+
+<section id="start">
+<h2><span class="zh">開始遊戲</span><span class="en">Getting started</span></h2>
+<ol>
+<li><span class="zh">標題畫面可直接按「全螢幕」與切換語言（中文／中英對照／English）。</span><span class="en">On the title screen you can go fullscreen and switch language (Chinese / bilingual / English).</span></li>
+<li><span class="zh">「新遊戲」先播放約 50 秒的開場動畫（可略過），然後進入入學登記。</span><span class="en">New Game plays a ~50-second opening (skippable), then enrolment.</span></li>
+<li><span class="zh">選擇四位精靈之一（女：澄音、緋璃；男：焰真、書翔），輸入名字、暱稱與生日。</span><span class="en">Pick one of four spirits (female: Sumine, Hiri; male: Homa, Shoka) and enter a name, nickname and birthday.</span></li>
+<li><span class="zh">生日決定星座──兩項初始能力 +15 / +8──以及誕生石守護元素。</span><span class="en">The birthday sets the zodiac sign (two starting abilities +15 / +8) and the birthstone guardian element.</span></li>
+<li><span class="zh">出身：選擇基底金屬 Fe（鐵碳系）、Cu（銅鎳系）、Pb（鉛錫系），或交給「命運」。</span><span class="en">Origin: choose a base metal, Fe (Fe–C), Cu (Cu–Ni), Pb (Pb–Sn), or leave it to Fate.</span></li>
+</ol>
+<div class="tip"><span class="zh">精靈每升一年級都會換上新的服裝：一年級便服、二年級制服、三年級實驗工作服、四年級典禮禮服。</span><span class="en">Each new school year brings a new outfit: casual wear in year 1, uniform in year 2, lab and forge wear in year 3, ceremonial gown in year 4.</span></div>
+</section>
+
+<section id="screen">
+<h2><span class="zh">主畫面</span><span class="en">Main screen</span></h2>
+<table>
+<tr><th><span class="zh">區域</span><span class="en">Area</span></th><th><span class="zh">內容</span><span class="en">What it shows</span></th></tr>
+<tr><td><span class="zh">左上日期牌</span><span class="en">Date plaque (top left)</span></td><td><span class="zh">年級、月份、學期，以及金幣。</span><span class="en">Year, month, term and gold.</span></td></tr>
+<tr><td><span class="zh">能力條</span><span class="en">Ability bars</span></td><td><span class="zh">智慧、體力、魅力、意志、人際、創意六項能力，以及疲勞與壓力。</span><span class="en">the six abilities (Intellect, Stamina, Charm, Will, Social, Creativity), plus fatigue and stress.</span></td></tr>
+<tr><td><span class="zh">右側資訊欄</span><span class="en">Info panel (right)</span></td><td><span class="zh">狀態、相圖命盤、羈絆、相簿、存檔、讀檔、設定、說明；下方大按鈕「行程」。</span><span class="en">Status, Fate chart, Bonds, Album, Save, Load, Options, Help, and the large SCHEDULE button.</span></td></tr>
+</table>
+</section>
+
+<section id="schedule">
+<h2><span class="zh">行程</span><span class="en">Schedule</span></h2>
+<p class="zh">每個月選一項行程，執行時會有轉場、劇情與結果畫面。</p>
+<p class="en">Choose one activity each month. Each one plays a scene transition, a short story and a results screen.</p>
+<h3><span class="zh">熱與成分（改變材料）</span><span class="en">Heat &amp; Composition (changes the material)</span></h3>
+<table>
+<tr><td><b><span class="zh">鍛爐修行</span><span class="en">Forge Training</span></b></td><td><span class="zh">把精靈加熱到指定溫度。溫度越高燃料越貴，爐溫上限可升級。</span><span class="en">Heat to a chosen temperature. Higher temperatures cost more fuel; the furnace limit can be upgraded.</span></td></tr>
+<tr><td><b><span class="zh">冷泉修行</span><span class="en">Cold Spring</span></b></td><td><span class="zh">爐冷、空冷或水淬。快速冷卻會造成偏析；鐵碳系水淬會形成麻田散鐵。</span><span class="en">Furnace, air or water cooling. Fast cooling causes coring; water-quenching Fe–C forms martensite.</span></td></tr>
+<tr><td><b><span class="zh">冥想持溫</span><span class="en">Meditation</span></b></td><td><span class="zh">在目前溫度保持，讓原子擴散；在單相區可消除偏析（均質化）。</span><span class="en">Hold at the current temperature so atoms diffuse; in a single-phase field this removes coring (homogenising).</span></td></tr>
+<tr><td><b><span class="zh">熔煉加料</span><span class="en">Smelting</span></b></td><td><span class="zh">全液態時加入元素結晶或稀釋，調整成分。</span><span class="en">While fully molten, add element crystals or dilute to change composition.</span></td></tr>
+<tr><td><b><span class="zh">滲碳修行</span><span class="en">Carburising</span></b></td><td><span class="zh">鐵碳系提高碳量。</span><span class="en">Raises carbon in Fe–C.</span></td></tr>
+<tr><td><b><span class="zh">金相館取樣</span><span class="en">Metallography</span></b></td><td><span class="zh">拍下目前的微結構，收入相簿。</span><span class="en">Photograph the current microstructure for the album.</span></td></tr>
+</table>
+<h3><span class="zh">生活（培養能力）</span><span class="en">Life (builds abilities)</span></h3>
+<p class="zh">上課、圖書館、打工（咖啡廳／鐵工廠／家教）、社團活動、羈絆約會、預言之泉（預測相圖上的狀態）與休息。打工賺金幣，休息減少疲勞。</p>
+<p class="en">Lecture, Library, jobs (Café, Ironworks, Tutoring), Club Activity, Bond Time, the Spring of Prophecy (predict states on the diagram) and Rest. Jobs earn gold; rest reduces fatigue.</p>
+</section>
+
+<section id="chart">
+<h2><span class="zh">相圖命盤</span><span class="en">The fate chart</span></h2>
+<p class="zh">命盤就是你所在系統的相圖。發光的點是你：橫軸為成分（wt%），縱軸為溫度（°C）；軌跡記錄你走過的熱歷程。點進任一位置可看到該點的相、連結線兩端成分與槓桿法則比例。</p>
+<p class="en">The fate chart is the phase diagram of your system. The glowing dot is you: composition (wt%) across, temperature (°C) up; the trail is your thermal history. Click anywhere to see the phases there, the tie-line compositions and the lever-rule fractions.</p>
+</section>
+
+<section id="rules">
+<h2><span class="zh">三大規則（第 9 章）</span><span class="en">The three rules (Chapter 9)</span></h2>
+<ol>
+<li><span class="zh"><b>規則一</b>：由（成分, 溫度）找出所在相區與存在的相。</span><span class="en"><b>Rule 1</b>: from (composition, temperature), find the phase field and the phases present.</span></li>
+<li><span class="zh"><b>規則二</b>：兩相區內畫水平連結線，兩端與相界交點即各相成分。</span><span class="en"><b>Rule 2</b>: in a two-phase field draw a horizontal tie line; where it meets the boundaries gives each phase's composition.</span></li>
+<li><span class="zh"><b>規則三</b>：槓桿法則 W<sub>L</sub> = (C<sub>α</sub> − C<sub>0</sub>)/(C<sub>α</sub> − C<sub>L</sub>)，W<sub>α</sub> = 1 − W<sub>L</sub>。</span><span class="en"><b>Rule 3</b>: the lever rule, W<sub>L</sub> = (C<sub>α</sub> − C<sub>0</sub>)/(C<sub>α</sub> − C<sub>L</sub>), W<sub>α</sub> = 1 − W<sub>L</sub>.</span></li>
+</ol>
+<div class="tip"><span class="zh">預言之泉與考試中有「互動槓桿」題：直接在相圖上點出連結線的兩端，再拖動滑桿設定重量分率。題目會依你的答題表現自動調整難度，每題解說都標有講義頁碼。</span><span class="en">The Spring of Prophecy and exams include interactive lever questions: click both tie-line ends on the chart, then drag the slider to set the mass fraction. Difficulty adapts to your answers, and every explanation cites the lecture page.</span></div>
+<div class="tip"><span class="zh">例：Cu–35 wt% Ni 在 1250 °C，C<sub>L</sub> = 32、C<sub>α</sub> = 43，W<sub>L</sub> = 0.73。</span><span class="en">Example: Cu–35 wt% Ni at 1250 °C gives C<sub>L</sub> = 32, C<sub>α</sub> = 43, W<sub>L</sub> = 0.73.</span></div>
+</section>
+
+<section id="systems">
+<h2><span class="zh">六種相圖</span><span class="en">The six systems</span></h2>
+<table>
+<tr><th><span class="zh">系統</span><span class="en">System</span></th><th><span class="zh">特色</span><span class="en">Features</span></th></tr>
+<tr><td>Cu–Ni</td><td><span class="zh">完全互溶（同形）。注意快速冷卻造成的偏析。</span><span class="en">Isomorphous (complete solubility). Watch for coring after fast cooling.</span></td></tr>
+<tr><td>Pb–Sn</td><td><span class="zh">共晶 183 °C、61.9 wt% Sn。初晶 α／β 與共晶組織（層狀）。</span><span class="en">Eutectic at 183 °C, 61.9 wt% Sn. Primary α / β and lamellar eutectic.</span></td></tr>
+<tr><td>Cu–Zn</td><td><span class="zh">黃銅：α、α+β、β、γ 等中間相與兩個包晶反應（903 °C、835 °C）。羈絆夥伴：辛 (Zn)。</span><span class="en">Brass: α, α+β, β, γ intermediate phases and two peritectics (903 °C, 835 °C). Partner: Shin (Zn).</span></td></tr>
+<tr><td>Cu–Ag</td><td><span class="zh">共晶 779 °C、71.9 wt% Ag，與 Pb–Sn 同類型。羈絆夥伴：銀羽 (Ag)。</span><span class="en">Eutectic at 779 °C, 71.9 wt% Ag, like Pb–Sn. Partner: Ginu (Ag).</span></td></tr>
+<tr><td>Pb–Mg</td><td><span class="zh">介金屬化合物 Mg₂Pb（19 wt% Mg，550 °C 共軛熔化），兩側各有一個共晶。羈絆夥伴：鎂恩 (Mg)。</span><span class="en">Intermetallic Mg₂Pb (19 wt% Mg, congruent melting at 550 °C) with a eutectic on each side. Partner: Mayne (Mg).</span></td></tr>
+<tr><td>Fe–C</td><td><span class="zh">共析 727 °C、0.76 wt% C（波來鐵）；共晶 1147 °C、4.3 wt% C。亞共析／過共析、鑄鐵、麻田散鐵與變韌鐵（第 10 章預告）。</span><span class="en">Eutectoid at 727 °C, 0.76 wt% C (pearlite); eutectic at 1147 °C, 4.3 wt% C. Hypo/hypereutectoid steels, cast irons, martensite and bainite (a Chapter 10 preview).</span></td></tr>
+</table>
+</section>
+
+<section id="bond">
+<h2><span class="zh">羈絆</span><span class="en">Bonds</span></h2>
+<p class="zh">夥伴元素（C、Ni、Sn 等）與你的相容性依<b>休謨-羅瑟里規則</b>：原子半徑差 ≤ 15%、晶體結構相同、電負度相近、價數相近。愛心越多越相合；羈絆最深的夥伴可能在畢業時成為命定之人。</p>
+<p class="en">Partner elements (C, Ni, Sn …) match you according to the <b>Hume-Rothery rules</b>: radius difference ≤ 15%, same crystal structure, similar electronegativity and valence. More hearts means a better match; your deepest bond may become your destined partner at graduation.</p>
+</section>
+
+<section id="events">
+<h2><span class="zh">事件與考試</span><span class="en">Events and exams</span></h2>
+<p class="zh">期中期末考、校慶三大賽、冬季冰雪祭、春季金相展、暑期實習、生日等固定事件；以及與概念相關的隨機事件（焊錫、冰水、鑽石、楓糖漿、灰口鐵…）。答題會影響能力，並記錄於「預言命中」。</p>
+<p class="en">Fixed events include exams, the Three Festival Contests, Winter Ice Festival, Spring Metallography Exhibition, Summer Internship and birthday. Random events are tied to concepts (solder, ice water, diamond, maple syrup, grey iron …). Answers affect abilities and count toward your prediction record.</p>
+</section>
+
+<section id="endings">
+<h2><span class="zh">結局與二周目</span><span class="en">Endings and New Game+</span></h2>
+<p class="zh">共 50 種結局，由室溫組織、能力、羈絆與畢業專題決定，並收錄於結局圖鑑。通關後可開始二周目並傳承一項能力。微結構相簿的照片由程式即時生成，每張都獨一無二。</p>
+<p class="en">There are 50 endings, decided by the room-temperature structure, abilities, bonds and the graduation project; they are kept in the Ending Gallery. After clearing you can start New Game+ and inherit one ability. Album micrographs are generated live, so every one is unique.</p>
+</section>
+
+<section id="options">
+<h2><span class="zh">設定</span><span class="en">Options</span></h2>
+<table>
+<tr><th><span class="zh">項目</span><span class="en">Option</span></th><th><span class="zh">預設</span><span class="en">Default</span></th><th><span class="zh">說明</span><span class="en">Notes</span></th></tr>
+<tr><td><span class="zh">語言</span><span class="en">Language</span></td><td><span class="zh">中文</span><span class="en">Chinese</span></td><td><span class="zh">中文／中英對照／English</span><span class="en">Chinese / bilingual / English</span></td></tr>
+<tr><td><span class="zh">背景音樂</span><span class="en">Music</span></td><td><span class="zh">關閉</span><span class="en">Off</span></td><td><span class="zh">開啟後依場景切換：日常溫馨、學術典雅、奇幻戰鬥三類共 23 首。</span><span class="en">When on, 23 tracks change with the scene, in three styles: daily and warm, academic and elegant, fantasy and battle.</span></td></tr>
+<tr><td><span class="zh">音效／音量</span><span class="en">Sound effects / volume</span></td><td><span class="zh">開啟</span><span class="en">On</span></td><td></td></tr>
+<tr><td><span class="zh">全螢幕</span><span class="en">Fullscreen</span></td><td><span class="zh">關閉</span><span class="en">Off</span></td><td><span class="zh">標題畫面也有按鈕</span><span class="en">Also on the title screen</span></td></tr>
+<tr><td><span class="zh">繪圖</span><span class="en">Renderer</span></td><td>WebGPU</td><td><span class="zh">WebGPU 硬體／WebGL／軟體；不支援時自動降級。</span><span class="en">WebGPU / WebGL / software; falls back automatically when unsupported.</span></td></tr>
+<tr><td><span class="zh">畫質</span><span class="en">Quality</span></td><td><span class="zh">流暢</span><span class="en">Smooth</span></td><td><span class="zh">流暢 1280／標準 1920／高 2560（2K）。</span><span class="en">Smooth 1280 / Standard 1920 / High 2560 (2K).</span></td></tr>
+<tr><td><span class="zh">劇情提示</span><span class="en">Story hints</span></td><td><span class="zh">開啟</span><span class="en">On</span></td><td><span class="zh">在劇情後附上與相圖概念相關的提示。</span><span class="en">Adds a phase-diagram tip after story scenes.</span></td></tr>
+<tr><td><span class="zh">螢幕搖桿</span><span class="en">On-screen joystick</span></td><td><span class="zh">關閉</span><span class="en">Off</span></td><td><span class="zh">手機／平板適用</span><span class="en">For phones and tablets</span></td></tr>
+<tr><td><span class="zh">自訂按鍵、暫停、重新開始</span><span class="en">Key bindings, pause, restart</span></td><td>—</td><td></td></tr>
+</table>
+<h3><span class="zh">存檔</span><span class="en">Saving</span></h3>
+<p class="zh">5 個存檔欄位加 1 個自動存檔（每月自動），存在瀏覽器中。「複製存檔碼」可把進度帶到另一台電腦。</p>
+<p class="en">Five save slots plus one autosave (every month), stored in your browser. "Copy save code" carries progress to another device.</p>
+</section>
+
+<section id="keys">
+<h2><span class="zh">操作</span><span class="en">Controls</span></h2>
+<p><kbd>Enter</kbd> <span class="zh">確定／下一頁</span><span class="en">OK / next</span>　<kbd>Esc</kbd> <span class="zh">返回</span><span class="en">back</span>　<kbd>S</kbd> <span class="zh">行程</span><span class="en">schedule</span>　<kbd>D</kbd> <span class="zh">狀態</span><span class="en">status</span>　<kbd>C</kbd> <span class="zh">命盤</span><span class="en">chart</span>　<kbd>F5</kbd> <span class="zh">存檔</span><span class="en">save</span>　<kbd>F9</kbd> <span class="zh">讀檔</span><span class="en">load</span>　<kbd>O</kbd> <span class="zh">設定</span><span class="en">options</span>　<kbd>P</kbd> <span class="zh">暫停</span><span class="en">pause</span>　<kbd>H</kbd> <span class="zh">說明</span><span class="en">help</span>　<kbd>F</kbd> <span class="zh">全螢幕</span><span class="en">fullscreen</span>　<kbd>↑↓←→</kbd> <span class="zh">移動選擇</span><span class="en">move focus</span></p>
+</section>
+
+<section id="faq">
+<h2>FAQ</h2>
+<h3><span class="zh">沒有聲音？</span><span class="en">No sound?</span></h3>
+<p><span class="zh">背景音樂預設關閉，請在設定開啟。瀏覽器需要先點擊畫面一次才能播放聲音。</span><span class="en">Music is off by default; turn it on in Options. Browsers need one click on the page before audio can play.</span></p>
+<h3><span class="zh">畫面卡頓？</span><span class="en">Stuttering?</span></h3>
+<p><span class="zh">把畫質設為「流暢」，關閉粒子特效，或把繪圖改為 WebGL。</span><span class="en">Set quality to Smooth, turn off particle effects, or switch the renderer to WebGL.</span></p>
+<h3><span class="zh">會收集哪些資料？</span><span class="en">What data is collected?</span></h3>
+<p><span class="zh">為了改進教學，遊戲會匿名記錄遊玩過程（行程、答題、結局等）。名字、暱稱與完整生日<b>不會</b>離開你的裝置，只會上傳星座與出生月份。可在設定關閉。</span><span class="en">To improve teaching the game anonymously records gameplay (activities, answers, endings). Your name, nickname and full birthday <b>never</b> leave your device; only the zodiac sign and birth month are sent. You can turn this off in Options.</span></p>
+</section>
+</main>
+<footer>
+<span class="zh">工程材料 CT3309301・第 9 章 相圖</span><span class="en">Engineering Materials CT3309301 · Chapter 9 Phase Diagrams</span><br>
+NTUST CEE AEML 國立臺灣科技大學營建工程系先進工程材料研究實驗室<br>
+<span class="zh">程式 MIT 授權；美術 CC BY-NC 4.0；Music generated with Suno</span><span class="en">Code: MIT · Art: CC BY-NC 4.0 · Music generated with Suno</span>
+</footer>
+<script>
+(function(){var k='tp-manual-lang',b=document.body,btns=document.querySelectorAll('.lang button');
+function set(l){b.className=l;document.documentElement.lang=l==='en'?'en':'zh-Hant-TW';btns.forEach(function(x){x.classList.toggle('on',x.dataset.l===l)});try{localStorage.setItem(k,l)}catch(e){}}
+btns.forEach(function(x){x.onclick=function(){set(x.dataset.l)}});
+var l='zh';try{l=localStorage.getItem(k)||(/^en/i.test(navigator.language)?'en':'zh')}catch(e){}set(l);})();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "thousand-phases",
+  "version": "0.1.0",
+  "private": true,
+  "description": "千變萬相：精靈鍛造學園 Thousand Phases: Spirit Forge Academy — NTUST CEE AEML",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "tsc --noEmit && vite build --mode single",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^6.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.0"
+  },
+  "dependencies": {
+    "pixi.js": "^8.23.0"
+  }
+}
